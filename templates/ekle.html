@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni İlan Ekle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">🐾 Pati Bul</a>
+            <div class="ms-auto">
+                <a href="/" class="btn btn-outline-light">Ana Sayfaya Dön</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Yeni Sahiplendirme İlanı Ekle</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- DİKKAT: enctype="multipart/form-data" EKLENDİ -->
+                        <form action="/ekle" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label">Hayvanın İsmi</label>
+                                <input type="text" class="form-control" name="isim" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Türü (Kedi, Köpek vb.)</label>
+                                <input type="text" class="form-control" name="tur" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Yaşı</label>
+                                <input type="text" class="form-control" name="yas" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Açıklama</label>
+                                <textarea class="form-control" name="aciklama" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">İletişim Bilgisi (Telefon / Mail)</label>
+                                <input type="text" class="form-control" name="iletisim" required>
+                            </div>
+                            
+                            <!-- BURASI DEĞİŞTİ: Artık URL değil, Dosya Seçimi -->
+                            <div class="mb-3">
+                                <label class="form-label">Hayvanın Fotoğrafı</label>
+                                <input type="file" class="form-control" name="resim_dosyasi" accept="image/*, .heic, .webp">
+                                <small class="text-muted">Bilgisayarınızdan veya telefonunuzdan bir fotoğraf seçin.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-bold">İlanı Yayınla</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

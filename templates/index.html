@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evcil Hayvan Sahiplendirme</title>
+    <!-- Bootstrap CSS (Tasarım Kütüphanesi) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Üst Menü (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Logo" width="35" height="35" class="me-2">
+    <span class="fw-bold fs-4">Pati Bul</span>
+</a>
+            <!-- Arama Çubuğu -->
+            <form class="d-flex mx-auto" method="GET" action="/" style="max-width: 400px; width: 100%;">
+                <input class="form-control me-2" type="search" name="q" placeholder="Hayvan ismi veya türü ara..." value="{{ query if query else '' }}">
+                <button class="btn btn-light fw-bold" type="submit">Ara</button>
+            </form>
+            <div class="ms-auto">
+                <!-- Yeni hayvan ekleme sayfasına gidecek buton -->
+                <a href="yeni" class="btn btn-warning fw-bold">+ Yeni İlan Ekle</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik Alanı -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Sahiplendirilmeyi Bekleyen Dostlarımız</h2>
+        
+        <div class="row">
+            <!-- Veritabanından gelen hayvanları burada döngüye sokuyoruz -->
+            {% for hayvan in hayvanlar %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <!-- Resim (Eğer resim yoksa varsayılan bir resim göster) -->
+                        {% if hayvan.resim_url %}
+    {% if hayvan.resim_url.startswith('http') %}
+        <img src="{{ hayvan.resim_url }}" class="card-img-top" alt="{{ hayvan.isim }}" style="height: 200px; object-fit: cover;">
+    {% else %}
+        <img src="{{ url_for('static', filename='uploads/' + hayvan.resim_url) }}" class="card-img-top" alt="{{ hayvan.isim }}" style="height: 200px; object-fit: cover;">
+    {% endif %}
+{% else %}
+    <img src="https://via.placeholder.com/300x200?text=Resim+Yok" class="card-img-top" alt="Resim Yok" style="height: 200px; object-fit: cover;">
+{% endif %}
+                        
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">{{ hayvan.isim }} ({{ hayvan.tur }})</h5>
+                            <p class="card-text text-muted mb-1"><strong>Yaş:</strong> {{ hayvan.yas }}</p>
+                            <p class="card-text">{{ hayvan.aciklama }}</p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 d-flex flex-column gap-2">
+    <!-- Durum Etiketi -->
+    {% if 'Sahiplendirildi' in hayvan.durum %}
+        <span class="badge bg-danger w-100">{{ hayvan.durum }}</span>
+    {% else %}
+        <span class="badge bg-success w-100">{{ hayvan.durum }}</span>
+    {% endif %}
+
+    <!-- Butonlar -->
+    <div class="d-flex gap-2">
+        <!-- Eğer sahiplendirilmediyse Sahiplendir butonu görünsün -->
+        {% if 'Sahiplendirildi' not in hayvan.durum %}
+            <a href="/sahiplendir/{{ hayvan.id }}" class="btn btn-sm btn-outline-success w-50 fw-bold">Sahiplendir</a>
+        {% endif %}
+        
+        <!-- Sil Butonu -->
+        <a href="/sil/{{ hayvan.id }}" class="btn btn-sm btn-outline-danger w-50 fw-bold" onclick="return confirm('Bu ilanı silmek istediğinize emin misiniz?')">Sil</a>
+    </div>
+</div>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Eğer veritabanı boşsa bu yazı çıkacak -->
+                <div class="col-12 text-center">
+                    <p class="alert alert-info">Henüz hiç ilan eklenmemiş. Yukarıdaki butondan ilk ilanı sen ekle!</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
